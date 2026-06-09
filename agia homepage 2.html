@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>合同会社アギア | 解体・草刈り・太陽光・土木・河川</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700;900&family=Black+Han+Sans&family=Oswald:wght@600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --concrete:   #3a3a3a;
+      --concrete-lt:#5c5c5c;
+      --steel:      #1e1e1e;
+      --solar:      #f0c219;
+      --solar-dk:   #c49b0a;
+      --chalk:      #e8e4dc;
+      --white:      #ffffff;
+      --smoke:      #a8a49c;
+      --rust:       #c04b1a;
+
+      --f-display: 'Oswald', sans-serif;
+      --f-jp:      'Noto Sans JP', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--f-jp);
+      background: var(--steel);
+      color: var(--chalk);
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--steel); }
+    ::-webkit-scrollbar-thumb { background: var(--solar); }
+
+    /* ══════════════════════════════
+       NAV
+    ══════════════════════════════ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      height: 64px;
+      display: flex; align-items: stretch;
+      background: var(--steel);
+      border-bottom: 3px solid var(--solar);
+    }
+    .nav-brand {
+      display: flex; align-items: center;
+      padding: 0 32px;
+      background: var(--solar);
+      gap: 10px;
+      text-decoration: none;
+    }
+    .nav-brand-kanji {
+      font-family: var(--f-jp);
+      font-weight: 900;
+      font-size: 1rem;
+      color: var(--steel);
+      line-height: 1.2;
+    }
+    .nav-brand-en {
+      font-family: var(--f-jp);
+      font-weight: 900;
+      font-size: 1.3rem;
+      color: var(--steel);
+      letter-spacing: 0.08em;
+    }
+    .nav-links {
+      display: flex; align-items: center;
+      margin-left: auto;
+      list-style: none;
+    }
+    .nav-links li a {
+      display: flex; align-items: center; height: 64px;
+      padding: 0 22px;
+      text-decoration: none;
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--smoke);
+      border-left: 1px solid rgba(255,255,255,0.06);
+      transition: color 0.18s, background 0.18s;
+    }
+    .nav-links li a:hover {
+      color: var(--solar);
+      background: rgba(240,194,25,0.07);
+    }
+    .nav-cta {
+      display: flex; align-items: center;
+      padding: 0 28px;
+      background: var(--rust);
+      color: var(--white) !important;
+      font-size: 0.73rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      transition: background 0.18s !important;
+    }
+    .nav-cta:hover { background: #e05820 !important; color: var(--white) !important; }
+
+    /* ══════════════════════════════
+       HERO — full-height split
+    ══════════════════════════════ */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 64px;
+    }
+
+    /* LEFT — text panel */
+    .hero-left {
+      background: var(--concrete);
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 80px 56px 80px 64px;
+      position: relative;
+      overflow: hidden;
+    }
+    /* big watermark letter */
+    .hero-left::before {
+      content: 'A';
+      position: absolute;
+      right: -20px; bottom: -60px;
+      font-family: var(--f-display);
+      font-size: 38vw;
+      line-height: 1;
+      color: rgba(240,194,25,0.04);
+      pointer-events: none;
+      font-weight: 700;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--solar);
+      color: var(--steel);
+      font-size: 0.7rem;
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      padding: 5px 14px;
+      margin-bottom: 32px;
+      width: fit-content;
+    }
+    .hero-tag-dot { width: 6px; height: 6px; background: var(--steel); border-radius: 50%; }
+
+    .hero-h1 {
+      font-family: var(--f-display);
+      font-weight: 700;
+      font-size: clamp(3rem, 5.5vw, 5.2rem);
+      line-height: 1.0;
+      color: var(--white);
+      letter-spacing: 0.03em;
+      margin-bottom: 8px;
+    }
+    .hero-h1 .highlight { color: var(--solar); }
+    .hero-h1-jp {
+      font-family: var(--f-jp);
+      font-weight: 900;
+      font-size: clamp(1.4rem, 2.2vw, 2rem);
+      color: var(--chalk);
+      letter-spacing: 0.12em;
+      margin-bottom: 36px;
+      display: block;
+    }
+
+    .hero-divider {
+      width: 48px; height: 3px;
+      background: var(--solar);
+      margin-bottom: 28px;
+    }
+
+    .hero-desc {
+      font-size: 0.88rem;
+      color: var(--smoke);
+      line-height: 1.9;
+      max-width: 400px;
+      margin-bottom: 48px;
+    }
+
+    .hero-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-yellow {
+      background: var(--solar);
+      color: var(--steel);
+      padding: 14px 32px;
+      font-weight: 900;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: background 0.18s, transform 0.18s;
+      display: inline-block;
+    }
+    .btn-yellow:hover { background: #ffd740; transform: translateY(-1px); }
+    .btn-ghost {
+      border: 2px solid var(--concrete-lt);
+      color: var(--chalk);
+      padding: 14px 28px;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: border-color 0.18s, color 0.18s;
+      display: inline-block;
+    }
+    .btn-ghost:hover { border-color: var(--solar); color: var(--solar); }
+
+    /* RIGHT — image panel */
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-right-img {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&q=85') center/cover no-repeat;
+      filter: brightness(0.55) saturate(0.7);
+      transition: transform 16s ease;
+      animation: herozoom 16s ease-in-out infinite alternate;
+    }
+    @keyframes herozoom {
+      from { transform: scale(1.06) translateX(0); }
+      to   { transform: scale(1.0) translateX(-10px); }
+    }
+    .hero-right-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, var(--concrete) 0%, transparent 30%),
+                  linear-gradient(0deg, rgba(30,30,30,0.6) 0%, transparent 60%);
+    }
+    .hero-right-content {
+      position: absolute; bottom: 48px; left: 32px; right: 32px;
+      z-index: 2;
+    }
+    .hero-services-pills {
+      display: flex; flex-wrap: wrap; gap: 8px;
+    }
+    .pill {
+      background: rgba(240,194,25,0.15);
+      border: 1px solid rgba(240,194,25,0.4);
+      color: var(--solar);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 5px 12px;
+    }
+
+    /* ── TICKER ── */
+    .ticker-wrap {
+      background: var(--solar);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 10px 0;
+    }
+    .ticker-track {
+      display: inline-flex;
+      animation: ticker 28s linear infinite;
+    }
+    .ticker-track span {
+      font-family: var(--f-display);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      color: var(--steel);
+      margin: 0 28px;
+    }
+    .ticker-sep {
+      color: var(--solar-dk);
+      margin: 0 4px;
+    }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ══════════════════════════════
+       SECTION BASE
+    ══════════════════════════════ */
+    .sec { padding: 96px 64px; }
+    .sec-eyebrow {
+      font-family: var(--f-display);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      color: var(--solar);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .sec-title {
+      font-family: var(--f-jp);
+      font-weight: 900;
+      font-size: clamp(1.6rem, 3vw, 2.6rem);
+      color: var(--white);
+      line-height: 1.25;
+      margin-bottom: 18px;
+    }
+    .sec-body {
+      font-size: 0.87rem;
+      color: var(--smoke);
+      line-height: 1.95;
+      max-width: 520px;
+    }
+
+    /* ══════════════════════════════
+       SERVICES
+    ══════════════════════════════ */
+    #services { background: #222; padding-bottom: 0; }
+    .services-header {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 32px; flex-wrap: wrap;
+      margin-bottom: 60px;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      /* no gap — edges touch */
+    }
+    .svc-card {
+      position: relative;
+      aspect-ratio: 3/5;
+      overflow: hidden;
+      cursor: default;
+    }
+    .svc-bg {
+      position: absolute; inset: 0;
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.38) saturate(0.6);
+      transition: filter 0.4s, transform 0.5s;
+    }
+    .svc-card:hover .svc-bg {
+      filter: brightness(0.22) saturate(0.4);
+      transform: scale(1.05);
+    }
+    /* yellow left-border accent on hover */
+    .svc-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 0;
+      background: var(--solar);
+      transition: width 0.3s;
+      z-index: 2;
+    }
+    .svc-card:hover::before { width: 4px; }
+
+    .svc-body {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 24px 20px;
+      background: linear-gradient(0deg, rgba(30,30,30,0.96) 50%, transparent);
+      z-index: 3;
+    }
+    .svc-num {
+      font-family: var(--f-display);
+      font-size: 0.65rem;
+      color: var(--solar);
+      letter-spacing: 0.2em;
+      margin-bottom: 8px;
+    }
+    .svc-name {
+      font-weight: 900;
+      font-size: 0.95rem;
+      color: var(--white);
+      line-height: 1.45;
+      margin-bottom: 4px;
+    }
+    .svc-detail {
+      font-size: 0.68rem;
+      color: var(--smoke);
+      letter-spacing: 0.04em;
+      line-height: 1.5;
+    }
+    .svc-arrow {
+      display: inline-block;
+      margin-top: 10px;
+      width: 28px; height: 2px;
+      background: var(--solar);
+      position: relative;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .svc-arrow::after {
+      content: '';
+      position: absolute;
+      right: 0; top: -3px;
+      border-top: 4px solid transparent;
+      border-bottom: 4px solid transparent;
+      border-left: 6px solid var(--solar);
+    }
+    .svc-card:hover .svc-arrow { opacity: 1; }
+
+    /* ══════════════════════════════
+       ABOUT — horizontal band
+    ══════════════════════════════ */
+    #about {
+      background: var(--concrete);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      padding: 0;
+    }
+    .about-img-panel {
+      position: relative;
+      min-height: 520px;
+    }
+    .about-img-bg {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=900&q=80') center/cover no-repeat;
+      filter: brightness(0.6) saturate(0.75);
+    }
+    /* diagonal cut on right side */
+    .about-img-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(105deg, transparent 72%, var(--concrete) 72%);
+    }
+    .about-tag {
+      position: absolute; top: 40px; left: 40px;
+      background: var(--solar);
+      color: var(--steel);
+      font-family: var(--f-display);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      padding: 6px 16px;
+      z-index: 2;
+    }
+    .about-text-panel {
+      padding: 80px 64px 80px 56px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .about-pillars {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .pillar {
+      padding: 20px;
+      border: 1px solid rgba(240,194,25,0.2);
+      border-top: 3px solid var(--solar);
+    }
+    .pillar-icon { font-size: 1.3rem; margin-bottom: 10px; }
+    .pillar-title {
+      font-weight: 900;
+      font-size: 0.88rem;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+    .pillar-text {
+      font-size: 0.72rem;
+      color: var(--smoke);
+      line-height: 1.7;
+    }
+
+    /* ══════════════════════════════
+       SOLAR — full-bleed dark
+    ══════════════════════════════ */
+    #solar {
+      background: var(--steel);
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 560px;
+    }
+    .solar-img-panel {
+      position: relative;
+      overflow: hidden;
+    }
+    .solar-img-bg {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1509391366360-2e959784a276?w=900&q=80') center/cover no-repeat;
+      filter: brightness(0.5) saturate(0.8);
+    }
+    .solar-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(270deg, var(--steel) 0%, transparent 45%);
+    }
+    /* floating stat box */
+    .solar-stat-box {
+      position: absolute;
+      bottom: 48px; left: 40px;
+      background: var(--solar);
+      padding: 20px 28px;
+      z-index: 2;
+    }
+    .solar-stat-num {
+      font-family: var(--f-display);
+      font-size: 2.6rem;
+      color: var(--steel);
+      line-height: 1;
+      font-weight: 700;
+    }
+    .solar-stat-label {
+      font-size: 0.7rem;
+      color: var(--solar-dk);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-top: 2px;
+    }
+    .solar-text-panel {
+      padding: 80px 64px 80px 56px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .solar-steps {
+      margin-top: 36px;
+      display: flex; flex-direction: column; gap: 0;
+    }
+    .solar-step {
+      display: flex; gap: 20px; align-items: flex-start;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .solar-step:first-child { border-top: 1px solid rgba(255,255,255,0.07); }
+    .step-letter {
+      font-family: var(--f-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--solar);
+      line-height: 1;
+      flex-shrink: 0;
+      width: 32px;
+    }
+    .step-content {}
+    .step-title {
+      font-weight: 900;
+      font-size: 0.9rem;
+      color: var(--white);
+      margin-bottom: 2px;
+    }
+    .step-desc {
+      font-size: 0.75rem;
+      color: var(--smoke);
+      line-height: 1.6;
+    }
+
+    /* ══════════════════════════════
+       CIVIL / RIVER
+    ══════════════════════════════ */
+    #civil {
+      background: #1a1a1a;
+      padding: 96px 64px;
+    }
+    .civil-grid {
+      margin-top: 56px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+    }
+    .civil-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 280px;
+    }
+    .civil-card-bg {
+      position: absolute; inset: 0;
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.4) saturate(0.6);
+      transition: filter 0.4s, transform 0.5s;
+    }
+    .civil-card:hover .civil-card-bg {
+      filter: brightness(0.25) saturate(0.4);
+      transform: scale(1.04);
+    }
+    .civil-card-body {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 32px;
+      background: linear-gradient(0deg, rgba(26,26,26,0.92) 30%, transparent);
+      z-index: 2;
+    }
+    .civil-label {
+      font-family: var(--f-display);
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--solar);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .civil-name {
+      font-weight: 900;
+      font-size: 1.2rem;
+      color: var(--white);
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+    .civil-desc {
+      font-size: 0.75rem;
+      color: var(--smoke);
+      line-height: 1.6;
+      max-width: 320px;
+    }
+    /* span-2 for wide card */
+    .civil-card.wide { grid-column: span 2; min-height: 220px; }
+
+    /* ══════════════════════════════
+       ADDRESS / CONTACT
+    ══════════════════════════════ */
+    #contact {
+      background: var(--concrete);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      padding: 0;
+    }
+    .contact-map {
+      position: relative;
+      min-height: 480px;
+      background: #2a2a2a;
+      overflow: hidden;
+    }
+    /* SVG-style grid map stand-in */
+    .map-bg {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(240,194,25,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(240,194,25,0.06) 1px, transparent 1px),
+        linear-gradient(rgba(240,194,25,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(240,194,25,0.025) 1px, transparent 1px);
+      background-size: 80px 80px, 80px 80px, 20px 20px, 20px 20px;
+    }
+    .map-road-h {
+      position: absolute;
+      height: 10px;
+      background: rgba(240,194,25,0.12);
+    }
+    .map-road-v {
+      position: absolute;
+      width: 10px;
+      background: rgba(240,194,25,0.12);
+    }
+    .map-pin-wrap {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -60%);
+      display: flex; flex-direction: column; align-items: center;
+      z-index: 4;
+    }
+    .map-pin-head {
+      width: 20px; height: 20px;
+      background: var(--solar);
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      box-shadow: 0 0 0 4px rgba(240,194,25,0.25), 0 0 0 8px rgba(240,194,25,0.1);
+    }
+    .map-pin-stem {
+      width: 2px; height: 24px;
+      background: var(--solar);
+      margin-top: 2px;
+    }
+    .map-pin-shadow {
+      width: 12px; height: 4px;
+      background: rgba(0,0,0,0.4);
+      border-radius: 50%;
+    }
+    .map-address-card {
+      position: absolute; bottom: 32px; left: 32px; right: 32px;
+      background: var(--steel);
+      padding: 20px 24px;
+      border-left: 4px solid var(--solar);
+      z-index: 4;
+    }
+    .mac-company {
+      font-weight: 900;
+      font-size: 0.95rem;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+    .mac-address {
+      font-size: 0.78rem;
+      color: var(--smoke);
+      line-height: 1.6;
+    }
+    .contact-form-panel {
+      padding: 72px 64px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .contact-fields {
+      margin-top: 40px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .field-group { display: flex; flex-direction: column; gap: 6px; }
+    .field-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--smoke);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .field-input {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--chalk);
+      padding: 12px 16px;
+      font-family: var(--f-jp);
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .field-input:focus { border-color: var(--solar); }
+    textarea.field-input { resize: vertical; min-height: 100px; }
+    .submit-btn {
+      margin-top: 8px;
+      background: var(--solar);
+      color: var(--steel);
+      border: none;
+      padding: 16px 40px;
+      font-family: var(--f-jp);
+      font-weight: 900;
+      font-size: 0.88rem;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: background 0.18s;
+      width: 100%;
+    }
+    .submit-btn:hover { background: #ffd740; }
+
+    /* ══════════════════════════════
+       FOOTER
+    ══════════════════════════════ */
+    footer {
+      background: var(--steel);
+      padding: 0;
+      border-top: 3px solid var(--solar);
+    }
+    .footer-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 20px;
+      padding: 28px 64px;
+    }
+    .footer-brand {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .footer-brand-mark {
+      width: 36px; height: 36px;
+      background: var(--solar);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--f-display);
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--steel);
+    }
+    .footer-brand-text {
+      font-weight: 900;
+      font-size: 0.9rem;
+      color: var(--white);
+    }
+    .footer-brand-sub {
+      font-size: 0.68rem;
+      color: var(--smoke);
+      letter-spacing: 0.06em;
+    }
+    .footer-nav {
+      display: flex; gap: 24px; list-style: none;
+    }
+    .footer-nav a {
+      font-size: 0.72rem;
+      color: var(--smoke);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      transition: color 0.18s;
+    }
+    .footer-nav a:hover { color: var(--solar); }
+    .footer-copy {
+      font-size: 0.68rem;
+      color: #555;
+      letter-spacing: 0.04em;
+    }
+
+    /* ══════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════ */
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-left { padding: 60px 28px; }
+      .sec { padding: 72px 28px; }
+      nav { padding: 0; }
+      .nav-links { display: none; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .svc-card { aspect-ratio: 2/3; }
+      #about, #solar, #contact { grid-template-columns: 1fr; }
+      .about-img-panel, .solar-img-panel, .contact-map { min-height: 320px; }
+      .about-text-panel, .solar-text-panel, .contact-form-panel { padding: 56px 28px; }
+      .about-img-bg::after { display: none; }
+      .civil-card.wide { grid-column: span 1; }
+      #civil { padding: 72px 28px; }
+      .civil-grid { grid-template-columns: 1fr; }
+      .footer-inner { padding: 24px 28px; flex-direction: column; align-items: flex-start; }
+      .footer-nav { display: none; }
+      .about-pillars { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a class="nav-brand" href="#">
+    <div>
+      <div class="nav-brand-kanji">合同会社</div>
+      <div class="nav-brand-en">アギア</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">サービス</a></li>
+    <li><a href="#about">会社概要</a></li>
+    <li><a href="#solar">太陽光</a></li>
+    <li><a href="#civil">土木・河川</a></li>
+    <a href="#contact" class="nav-cta">お問い合わせ</a>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <!-- LEFT -->
+  <div class="hero-left">
+    <div class="hero-tag">
+      <div class="hero-tag-dot"></div>
+      群馬県伊勢崎市 — 地域密着施工
+    </div>
+    <h1 class="hero-h1">
+      <span class="highlight">アギア</span><br>
+      CONSTRUCTION
+      <span class="hero-h1-jp">合同会社アギア</span>
+    </h1>
+    <div class="hero-divider"></div>
+    <p class="hero-desc">
+      解体・草刈り・太陽光設備の施工から<br>
+      土木・U字工事・河川整備まで。<br>
+      群馬の大地に根ざした確かな技術で、<br>
+      お客様の現場に誠実に向き合います。
+    </p>
+    <div class="hero-buttons">
+      <a href="#services" class="btn-yellow">サービスを見る</a>
+      <a href="#contact" class="btn-ghost">無料相談</a>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="hero-right">
+    <div class="hero-right-img"></div>
+    <div class="hero-right-overlay"></div>
+    <div class="hero-right-content">
+      <div class="hero-services-pills">
+        <span class="pill">解体工事</span>
+        <span class="pill">草刈り</span>
+        <span class="pill">太陽光施工</span>
+        <span class="pill">土木・U字</span>
+        <span class="pill">河川整備</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── TICKER ── -->
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker-track">
+    <span>解体工事 <span class="ticker-sep">◆</span></span>
+    <span>草刈り・除草 <span class="ticker-sep">◆</span></span>
+    <span>太陽光設備施工 <span class="ticker-sep">◆</span></span>
+    <span>杭打ち・架台設置 <span class="ticker-sep">◆</span></span>
+    <span>土木工事 <span class="ticker-sep">◆</span></span>
+    <span>U字工事 <span class="ticker-sep">◆</span></span>
+    <span>河川整備 <span class="ticker-sep">◆</span></span>
+    <span>群馬県伊勢崎市 <span class="ticker-sep">◆</span></span>
+    <!-- duplicate for seamless loop -->
+    <span>解体工事 <span class="ticker-sep">◆</span></span>
+    <span>草刈り・除草 <span class="ticker-sep">◆</span></span>
+    <span>太陽光設備施工 <span class="ticker-sep">◆</span></span>
+    <span>杭打ち・架台設置 <span class="ticker-sep">◆</span></span>
+    <span>土木工事 <span class="ticker-sep">◆</span></span>
+    <span>U字工事 <span class="ticker-sep">◆</span></span>
+    <span>河川整備 <span class="ticker-sep">◆</span></span>
+    <span>群馬県伊勢崎市 <span class="ticker-sep">◆</span></span>
+  </div>
+</div>
+
+<!-- ── SERVICES ── -->
+<section id="services" class="sec" style="background:#222; padding-bottom:0;">
+  <div class="services-header">
+    <div>
+      <div class="sec-eyebrow">Services</div>
+      <h2 class="sec-title">提供サービス</h2>
+    </div>
+    <p class="sec-body" style="margin-bottom:0;">
+      解体から太陽光・土木・河川まで、ワンストップで対応します。
+    </p>
+  </div>
+
+  <div class="services-grid">
+
+    <div class="svc-card">
+      <div class="svc-bg" style="background-image:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=500&q=75')"></div>
+      <div class="svc-body">
+        <div class="svc-num">01</div>
+        <div class="svc-name">解体工事</div>
+        <div class="svc-detail">建物・構造物の安全解体・撤去</div>
+        <div class="svc-arrow"></div>
+      </div>
+    </div>
+
+    <div class="svc-card">
+      <div class="svc-bg" style="background-image:url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=500&q=75')"></div>
+      <div class="svc-body">
+        <div class="svc-num">02</div>
+        <div class="svc-name">草刈り・除草</div>
+        <div class="svc-detail">法面・農地・太陽光用地の管理</div>
+        <div class="svc-arrow"></div>
+      </div>
+    </div>
+
+    <div class="svc-card">
+      <div class="svc-bg" style="background-image:url('https://images.unsplash.com/photo-1509391366360-2e959784a276?w=500&q=75')"></div>
+      <div class="svc-body">
+        <div class="svc-num">03</div>
+        <div class="svc-name">太陽光<br>発電施工</div>
+        <div class="svc-detail">杭打ち・架台・パネル設置</div>
+        <div class="svc-arrow"></div>
+      </div>
+    </div>
+
+    <div class="svc-card">
+      <div class="svc-bg" style="background-image:url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=500&q=75')"></div>
+      <div class="svc-body">
+        <div class="svc-num">04</div>
+        <div class="svc-name">土木・U字<br>工事</div>
+        <div class="svc-detail">地盤整備・排水構造物施工</div>
+        <div class="svc-arrow"></div>
+      </div>
+    </div>
+
+    <div class="svc-card">
+      <div class="svc-bg" style="background-image:url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=500&q=75')"></div>
+      <div class="svc-body">
+        <div class="svc-num">05</div>
+        <div class="svc-name">河川工事</div>
+        <div class="svc-detail">護岸・水路・川岸整備</div>
+        <div class="svc-arrow"></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about" style="padding:0;">
+  <div style="display:grid; grid-template-columns:1fr 1fr;">
+    <div class="about-img-panel">
+      <div class="about-img-bg"></div>
+      <div class="about-tag">群馬県伊勢崎市</div>
+    </div>
+    <div class="about-text-panel">
+      <div class="sec-eyebrow">About Us</div>
+      <h2 class="sec-title">地域の仕事に、<br>誠実に向き合う。</h2>
+      <p class="sec-body">
+        合同会社アギアは、群馬県伊勢崎市今泉町を拠点に、解体・草刈り・太陽光・土木・河川など幅広い工事に対応します。安全・品質・スピードを軸に、地域の皆さまの信頼に応えます。
+      </p>
+      <div class="about-pillars">
+        <div class="pillar">
+          <div class="pillar-icon">🛡️</div>
+          <div class="pillar-title">安全第一</div>
+          <div class="pillar-text">現場の安全管理を徹底し、事故ゼロを目指します。</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🔧</div>
+          <div class="pillar-title">高い技術力</div>
+          <div class="pillar-text">経験豊富なスタッフが確かな技術で施工します。</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🤝</div>
+          <div class="pillar-title">誠実な対応</div>
+          <div class="pillar-text">お客様のご要望に丁寧かつ迅速に対応します。</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">📍</div>
+          <div class="pillar-title">地域密着</div>
+          <div class="pillar-text">群馬県内全域に対応。地元に根ざした施工体制。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SOLAR ── -->
+<section id="solar" style="padding:0;">
+  <div style="display:grid; grid-template-columns:1fr 1fr; min-height:540px;">
+    <div class="solar-img-panel">
+      <div class="solar-img-bg"></div>
+      <div class="solar-img-overlay"></div>
+      <div class="solar-stat-box">
+        <div class="solar-stat-num">RE100</div>
+        <div class="solar-stat-label">再生可能エネルギー対応</div>
+      </div>
+    </div>
+    <div class="solar-text-panel">
+      <div class="sec-eyebrow">Solar Energy</div>
+      <h2 class="sec-title">太陽光発電<br>施工サービス</h2>
+      <p class="sec-body">
+        用地の草刈り・整地から杭打ち・架台組立・パネル設置まで一貫施工。再エネ導入をスムーズに進めます。
+      </p>
+      <div class="solar-steps">
+        <div class="solar-step">
+          <div class="step-letter">A</div>
+          <div class="step-content">
+            <div class="step-title">用地整備・草刈り</div>
+            <div class="step-desc">太陽光パネル設置前の土地・雑草整理を行います。</div>
+          </div>
+        </div>
+        <div class="solar-step">
+          <div class="step-letter">B</div>
+          <div class="step-content">
+            <div class="step-title">杭打ち工事</div>
+            <div class="step-desc">鋼管杭・螺旋杭を地盤条件に合わせて選定・施工します。</div>
+          </div>
+        </div>
+        <div class="solar-step">
+          <div class="step-letter">C</div>
+          <div class="step-content">
+            <div class="step-title">架台・パネル設置</div>
+            <div class="step-desc">架台（ガタイ）組立とパネル取付を迅速に仕上げます。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CIVIL & RIVER ── -->
+<section id="civil">
+  <div class="sec-eyebrow">Civil Engineering</div>
+  <h2 class="sec-title">土木・河川工事</h2>
+  <p class="sec-body">
+    U字溝・排水路の設置から河川護岸・水路整備まで、地域インフラを支える土木工事を幅広く手がけます。
+  </p>
+
+  <div class="civil-grid">
+    <div class="civil-card">
+      <div class="civil-card-bg" style="background-image:url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800&q=75')"></div>
+      <div class="civil-card-body">
+        <div class="civil-label">Civil Work</div>
+        <div class="civil-name">土木・U字工事</div>
+        <div class="civil-desc">道路・宅地・農地の排水整備。U字溝・側溝の設置・補修を行います。</div>
+      </div>
+    </div>
+
+    <div class="civil-card">
+      <div class="civil-card-bg" style="background-image:url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800&q=75')"></div>
+      <div class="civil-card-body">
+        <div class="civil-label">River Work</div>
+        <div class="civil-name">河川整備工事</div>
+        <div class="civil-desc">護岸工事・水路改修・川岸の整備など、安全な水辺環境を守ります。</div>
+      </div>
+    </div>
+
+    <div class="civil-card wide">
+      <div class="civil-card-bg" style="background-image:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&q=75'); background-position: center 40%;"></div>
+      <div class="civil-card-body">
+        <div class="civil-label">Ground Work</div>
+        <div class="civil-name">地盤整備・造成工事</div>
+        <div class="civil-desc">建設・太陽光設置前の造成・整地工事。群馬県内全域に対応します。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact" style="padding:0;">
+  <div style="display:grid; grid-template-columns:1fr 1fr;">
+    <!-- MAP -->
+    <div class="contact-map">
+      <div class="map-bg"></div>
+      <!-- fake road lines for visual -->
+      <div class="map-road-h" style="top:38%; left:0; right:0;"></div>
+      <div class="map-road-h" style="top:62%; left:0; right:0;"></div>
+      <div class="map-road-v" style="left:35%; top:0; bottom:0;"></div>
+      <div class="map-road-v" style="left:65%; top:0; bottom:0;"></div>
+      <div class="map-pin-wrap">
+        <div class="map-pin-head"></div>
+        <div class="map-pin-stem"></div>
+        <div class="map-pin-shadow"></div>
+      </div>
+      <div class="map-address-card">
+        <div class="mac-company">合同会社アギア</div>
+        <div class="mac-address">
+          〒372-0000<br>
+          群馬県伊勢崎市今泉町1丁目23番地1
+        </div>
+      </div>
+    </div>
+
+    <!-- FORM -->
+    <div class="contact-form-panel">
+      <div class="sec-eyebrow">Contact</div>
+      <h2 class="sec-title">お問い合わせ</h2>
+      <p class="sec-body">
+        工事のご相談・お見積りはお気軽にご連絡ください。
+      </p>
+      <div class="contact-fields">
+        <div class="field-group">
+          <label class="field-label" for="name">お名前</label>
+          <input class="field-input" type="text" id="name" placeholder="山田 太郎"/>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="tel">電話番号</label>
+          <input class="field-input" type="tel" id="tel" placeholder="0270-00-0000"/>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="service">ご希望サービス</label>
+          <select class="field-input" id="service" style="cursor:pointer;">
+            <option value="">選択してください</option>
+            <option>解体工事</option>
+            <option>草刈り・除草</option>
+            <option>太陽光発電施工</option>
+            <option>土木・U字工事</option>
+            <option>河川工事</option>
+            <option>その他</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="msg">お問い合わせ内容</label>
+          <textarea class="field-input" id="msg" placeholder="工事の内容・場所・希望時期などをご記入ください"></textarea>
+        </div>
+        <button class="submit-btn" type="button">送信する →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-brand-mark">A</div>
+      <div>
+        <div class="footer-brand-text">合同会社アギア</div>
+        <div class="footer-brand-sub">群馬県伊勢崎市今泉町1丁目23番地1</div>
+      </div>
+    </div>
+    <ul class="footer-nav">
+      <li><a href="#services">サービス</a></li>
+      <li><a href="#about">会社概要</a></li>
+      <li><a href="#solar">太陽光</a></li>
+      <li><a href="#civil">土木・河川</a></li>
+      <li><a href="#contact">お問い合わせ</a></li>
+    </ul>
+    <div class="footer-copy">© 2024 合同会社アギア All Rights Reserved.</div>
+  </div>
+</footer>
+
+</body>
+</html>
